@@ -11,20 +11,41 @@
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
-            href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap"
+            href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap"
             rel="stylesheet"
         />
-        <title>Dmitriy Trofimuk — Game Developer</title>
+        <title>DEZ - CV</title>
     </head>
     <body>
+        <audio
+            id="background-music"
+            src="/sounds/StupidKid.mp3"
+            volume="0.5"
+            autoplay
+            loop
+            preload="auto"
+        ></audio>
         <main id="app" class="page">
             <header class="site-header">
-                <p class="site-mark">DT<span>_</span></p>
-                <p>GAME DEVELOPER / PLAYABLE ADS</p>
+                <p class="site-mark">DMITRI TROFIMUK</p>
+                <p class="site-tagline">GAME DEVELOPER / PLAYABLE ADS</p>
+                <button
+                    class="site-music-control"
+                    type="button"
+                    aria-label="Mute background music"
+                    aria-pressed="false"
+                    title="Mute background music"
+                >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M3 9v6h4l5 4V5L7 9H3Z" fill="currentColor" />
+                        <path class="volume-wave" d="M16 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" />
+                        <path class="volume-muted-line" d="m16 9 5 6m0-6-5 6" fill="none" stroke="currentColor" stroke-width="2" />
+                    </svg>
+                </button>
             </header>
 
             <section class="about" aria-labelledby="about-title">
-                <h1 id="about-title">DMITRI TROFIMUK</h1>
+                <!-- <h1 id="about-title">DMITRI TROFIMUK</h1> -->
                 <p class="about-copy">
                     Hello, I'm a game developer building HTML5 games and playable ads!
                     Four years of experience in mobile game
@@ -41,24 +62,28 @@
                         <div class="project-toolbar">
                             <h3>Maze Looting</h3>
                             <div class="player-controls">
-                                <button class="player-control mute-control" type="button" aria-label="Mute Maze Looting sound" aria-pressed="false" title="Mute sound">♪</button>
+                                <button class="player-control mute-control" type="button" aria-label="Mute Maze Looting sound" aria-pressed="false" title="Mute sound">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M3 9v6h4l5 4V5L7 9H3Z" fill="currentColor" />
+                                        <path class="volume-wave" d="M16 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" />
+                                        <path class="volume-muted-line" d="m16 9 5 6m0-6-5 6" fill="none" stroke="currentColor" stroke-width="2" />
+                                    </svg>
+                                </button>
                                 <button class="player-control fullscreen-control" type="button" aria-label="Open Maze Looting fullscreen" title="Fullscreen">[ ]</button>
                                 <button class="player-control close-control" type="button" aria-label="Close Maze Looting" title="Close">X</button>
                             </div>
                         </div>
                         <div class="player-window">
                             <iframe
-                                src="/playables/maze-looting.html"
+                                src="about:blank"
+                                data-src="/playables/maze-looting.html"
                                 title="Maze Looting playable ad"
                                 loading="lazy"
                                 sandbox="allow-scripts allow-pointer-lock"
                                 allow="fullscreen"
                             ></iframe>
                             <div class="crt-overlay" aria-hidden="true"></div>
-                            <div class="closed-screen">
-                                <span>CLOSED</span>
-                                <button class="restart-control" type="button">RUN AGAIN</button>
-                            </div>
+                            <button class="press-to-play" type="button" aria-label="Press to play Maze Looting"><span>PRESS TO PLAY</span></button>
                         </div>
                         <p class="project-caption">01 / LAST DAY ON EARTH / APPLOVIN</p>
                     </article>
@@ -67,24 +92,28 @@
                         <div class="project-toolbar">
                             <h3>Train</h3>
                             <div class="player-controls">
-                                <button class="player-control mute-control" type="button" aria-label="Mute Train sound" aria-pressed="false" title="Mute sound">♪</button>
+                                <button class="player-control mute-control" type="button" aria-label="Mute Train sound" aria-pressed="false" title="Mute sound">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M3 9v6h4l5 4V5L7 9H3Z" fill="currentColor" />
+                                        <path class="volume-wave" d="M16 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" />
+                                        <path class="volume-muted-line" d="m16 9 5 6m0-6-5 6" fill="none" stroke="currentColor" stroke-width="2" />
+                                    </svg>
+                                </button>
                                 <button class="player-control fullscreen-control" type="button" aria-label="Open Train fullscreen" title="Fullscreen">[ ]</button>
                                 <button class="player-control close-control" type="button" aria-label="Close Train" title="Close">X</button>
                             </div>
                         </div>
                         <div class="player-window">
                             <iframe
-                                src="/playables/train.html"
+                                src="about:blank"
+                                data-src="/playables/train.html"
                                 title="Train playable ad"
                                 loading="lazy"
                                 sandbox="allow-scripts allow-pointer-lock"
                                 allow="fullscreen"
                             ></iframe>
                             <div class="crt-overlay" aria-hidden="true"></div>
-                            <div class="closed-screen">
-                                <span>CLOSED</span>
-                                <button class="restart-control" type="button">RUN AGAIN</button>
-                            </div>
+                            <button class="press-to-play" type="button" aria-label="Press to play Train"><span>PRESS TO PLAY</span></button>
                         </div>
                         <p class="project-caption">02 / LAST DAY ON EARTH / APPLOVIN</p>
                     </article>
@@ -93,24 +122,28 @@
                         <div class="project-toolbar">
                             <h3>Rain</h3>
                             <div class="player-controls">
-                                <button class="player-control mute-control" type="button" aria-label="Mute Rain sound" aria-pressed="false" title="Mute sound">♪</button>
+                                <button class="player-control mute-control" type="button" aria-label="Mute Rain sound" aria-pressed="false" title="Mute sound">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M3 9v6h4l5 4V5L7 9H3Z" fill="currentColor" />
+                                        <path class="volume-wave" d="M16 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" />
+                                        <path class="volume-muted-line" d="m16 9 5 6m0-6-5 6" fill="none" stroke="currentColor" stroke-width="2" />
+                                    </svg>
+                                </button>
                                 <button class="player-control fullscreen-control" type="button" aria-label="Open Rain fullscreen" title="Fullscreen">[ ]</button>
                                 <button class="player-control close-control" type="button" aria-label="Close Rain" title="Close">X</button>
                             </div>
                         </div>
                         <div class="player-window">
                             <iframe
-                                src="/playables/rain.html"
+                                src="about:blank"
+                                data-src="/playables/rain.html"
                                 title="Rain playable ad"
                                 loading="lazy"
                                 sandbox="allow-scripts allow-pointer-lock"
                                 allow="fullscreen"
                             ></iframe>
                             <div class="crt-overlay" aria-hidden="true"></div>
-                            <div class="closed-screen">
-                                <span>CLOSED</span>
-                                <button class="restart-control" type="button">RUN AGAIN</button>
-                            </div>
+                            <button class="press-to-play" type="button" aria-label="Press to play Rain"><span>PRESS TO PLAY</span></button>
                         </div>
                         <p class="project-caption">03 / LAST DAY ON EARTH / APPLOVIN</p>
                     </article>
@@ -119,24 +152,28 @@
                         <div class="project-toolbar">
                             <h3>Winter</h3>
                             <div class="player-controls">
-                                <button class="player-control mute-control" type="button" aria-label="Mute Winter sound" aria-pressed="false" title="Mute sound">♪</button>
+                                <button class="player-control mute-control" type="button" aria-label="Mute Winter sound" aria-pressed="false" title="Mute sound">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                                        <path d="M3 9v6h4l5 4V5L7 9H3Z" fill="currentColor" />
+                                        <path class="volume-wave" d="M16 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" />
+                                        <path class="volume-muted-line" d="m16 9 5 6m0-6-5 6" fill="none" stroke="currentColor" stroke-width="2" />
+                                    </svg>
+                                </button>
                                 <button class="player-control fullscreen-control" type="button" aria-label="Open Winter fullscreen" title="Fullscreen">[ ]</button>
                                 <button class="player-control close-control" type="button" aria-label="Close Winter" title="Close">X</button>
                             </div>
                         </div>
                         <div class="player-window">
                             <iframe
-                                src="/playables/winter.html"
+                                src="about:blank"
+                                data-src="/playables/winter.html"
                                 title="Winter playable ad"
                                 loading="lazy"
                                 sandbox="allow-scripts allow-pointer-lock"
                                 allow="fullscreen"
                             ></iframe>
                             <div class="crt-overlay" aria-hidden="true"></div>
-                            <div class="closed-screen">
-                                <span>CLOSED</span>
-                                <button class="restart-control" type="button">RUN AGAIN</button>
-                            </div>
+                            <button class="press-to-play" type="button" aria-label="Press to play Winter"><span>PRESS TO PLAY</span></button>
                         </div>
                         <p class="project-caption">04 / LAST DAY ON EARTH / APPLOVIN</p>
                     </article>
