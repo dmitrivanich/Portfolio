@@ -18,29 +18,43 @@
     </head>
     <body>
         <canvas id="cloud-background" class="cloud-background" aria-hidden="true"></canvas>
+        <button
+            id="scroll-end-indicator"
+            class="scroll-end-indicator is-paused"
+            type="button"
+            aria-label="Play background music"
+            aria-pressed="false"
+            aria-description="Page scroll progress 0%"
+            title="Play background music"
+        >
+            <svg viewBox="0 0 24 24" aria-hidden="true" shape-rendering="crispEdges">
+                <path class="play-icon" d="M6 2h4v4h4v4h4v4h-4v4h-4v4H6z" fill="currentColor" />
+                <path class="pause-icon" d="M5 4h6v3H9v10h2v3H5v-3h2V7H5zm8 0h6v3h-2v10h2v3h-6v-3h2V7h-2z" fill="currentColor" />
+            </svg>
+        </button>
         <audio
             id="background-music"
             src="/sounds/MAGIC_HEART.mp3"
-            volume="0.5"
             loop
             preload="auto"
         ></audio>
         <main id="app" class="page">
             <header class="site-header">
                 <p class="site-mark">DMITRI TROFIMUK</p>
-                <button
-                    class="site-music-control"
-                    type="button"
-                    aria-label="Mute background music"
-                    aria-pressed="false"
-                    title="Mute background music"
-                >
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M3 9v6h4l5 4V5L7 9H3Z" fill="currentColor" />
-                        <path class="volume-wave" d="M16 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" />
-                        <path class="volume-muted-line" d="m16 9 5 6m0-6-5 6" fill="none" stroke="currentColor" stroke-width="2" />
-                    </svg>
-                </button>
+                <label class="site-music-control" for="background-music-volume">
+                    <input
+                        id="background-music-volume"
+                        class="site-volume-slider"
+                        type="range"
+                        min="0"
+                        max="100"
+                        step="1"
+                        value="50"
+                        aria-label="Background music volume"
+                        aria-valuetext="50"
+                    />
+                    <output class="site-volume-value" for="background-music-volume">50</output>
+                </label>
             </header>
 
             <section class="about" aria-labelledby="about-title">
