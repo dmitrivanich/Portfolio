@@ -1,7 +1,130 @@
 import './style.css'
 
+type Cloud = {
+    x: number
+    y: number
+    size: number
+    speed: number
+    opacity: number
+}
+
+const cloudCanvas = document.querySelector<HTMLCanvasElement>('#cloud-background')
+if (!cloudCanvas) {
+    throw new Error('The cloud background canvas is missing.')
+}
+
+const cloudContext = cloudCanvas.getContext('2d')
+if (!cloudContext) {
+    throw new Error('The cloud background canvas could not be initialized.')
+}
+
+const cloudMotionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
+const clouds: Cloud[] = []
+let cloudWidth = 0
+let cloudHeight = 0
+let cloudFrame = 0
+let previousCloudFrame = 0
+
+const resizeCloudCanvas = () => {
+    const pixelRatio = Math.min(window.devicePixelRatio || 1, 1.5)
+    cloudWidth = window.innerWidth
+    cloudHeight = window.innerHeight
+    cloudCanvas.width = Math.round(cloudWidth * pixelRatio)
+    cloudCanvas.height = Math.round(cloudHeight * pixelRatio)
+    cloudContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0)
+
+    clouds.length = 0
+    const cloudCount = Math.max(5, Math.min(10, Math.ceil(cloudWidth / 180)))
+
+    for (let index = 0; index < cloudCount; index += 1) {
+        const size = 90 + Math.random() * 150
+        clouds.push({
+            x: Math.random() * cloudWidth,
+            y: Math.random() * cloudHeight,
+            size,
+            speed: 5 + Math.random() * 8,
+            opacity: 0.08 + Math.random() * 0.08,
+        })
+    }
+}
+
+const drawCloud = ({ x, y, size, opacity }: Cloud) => {
+    const height = size * 0.38
+    cloudContext.globalAlpha = opacity
+    cloudContext.fillStyle = '#f4f9ff'
+    cloudContext.beginPath()
+    cloudContext.ellipse(x, y, size * 0.54, height * 0.44, 0, 0, Math.PI * 2)
+    cloudContext.ellipse(
+        x - size * 0.25,
+        y - height * 0.12,
+        size * 0.3,
+        height * 0.56,
+        0,
+        0,
+        Math.PI * 2
+    )
+    cloudContext.ellipse(
+        x + size * 0.06,
+        y - height * 0.28,
+        size * 0.32,
+        height * 0.7,
+        0,
+        0,
+        Math.PI * 2
+    )
+    cloudContext.ellipse(
+        x + size * 0.32,
+        y - height * 0.08,
+        size * 0.3,
+        height * 0.5,
+        0,
+        0,
+        Math.PI * 2
+    )
+    cloudContext.fill()
+}
+
+const animateClouds = (time = 0) => {
+    const delta = previousCloudFrame ? Math.min((time - previousCloudFrame) / 1000, 0.05) : 0
+    previousCloudFrame = time
+    cloudContext.clearRect(0, 0, cloudWidth, cloudHeight)
+
+    clouds.forEach((cloud) => {
+        cloud.x += cloud.speed * delta
+        if (cloud.x - cloud.size > cloudWidth) {
+            cloud.x = -cloud.size
+        }
+        drawCloud(cloud)
+    })
+
+    cloudContext.globalAlpha = 1
+    if (!cloudMotionPreference.matches) {
+        cloudFrame = requestAnimationFrame(animateClouds)
+    }
+}
+
+const updateCloudMotion = () => {
+    cancelAnimationFrame(cloudFrame)
+    previousCloudFrame = 0
+    if (cloudMotionPreference.matches) {
+        animateClouds()
+    } else {
+        cloudFrame = requestAnimationFrame(animateClouds)
+    }
+}
+
+window.addEventListener('resize', () => {
+    resizeCloudCanvas()
+    updateCloudMotion()
+}, { passive: true })
+cloudMotionPreference.addEventListener('change', updateCloudMotion)
+resizeCloudCanvas()
+updateCloudMotion()
+
 const backgroundMusic = document.querySelector<HTMLAudioElement>('#background-music')
 const backgroundMusicButton = document.querySelector<HTMLButtonElement>('.site-music-control')
+const activePlayables = new Set<HTMLIFrameElement>()
+let backgroundMusicStarted = false
 
 if (backgroundMusic) {
     const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -58,10 +181,19 @@ if (backgroundMusic) {
     })
 
     const startBackgroundMusic = () => {
+        if (backgroundMusicStarted) {
+            return
+        }
+
+        backgroundMusicStarted = true
         void backgroundMusic.play().catch((error: unknown) => {
             if (error instanceof DOMException && error.name === 'NotAllowedError') {
+                backgroundMusicStarted = false
                 document.addEventListener('pointerdown', startBackgroundMusic, { once: true })
-                document.addEventListener('keydown', startBackgroundMusic, { once: true })
+                return
+            }
+
+            if (error instanceof DOMException && error.name === 'AbortError' && activePlayables.size > 0) {
                 return
             }
 
@@ -69,7 +201,7 @@ if (backgroundMusic) {
         })
     }
 
-    startBackgroundMusic()
+    document.addEventListener('pointerdown', startBackgroundMusic, { once: true })
 }
 
 if (backgroundMusic && backgroundMusicButton) {
@@ -129,6 +261,12 @@ document.querySelectorAll<HTMLElement>('.project-card').forEach((card) => {
         frame.src = 'about:blank'
         playerWindow.classList.remove('is-playing')
         card.classList.remove('is-fullscreen')
+        activePlayables.delete(frame)
+        if (activePlayables.size === 0 && backgroundMusicStarted && backgroundMusic?.paused) {
+            void backgroundMusic.play().catch((error: unknown) => {
+                console.error('Background music could not be resumed.', error)
+            })
+        }
         updateFullscreenLabel()
     }
 
@@ -137,6 +275,8 @@ document.querySelectorAll<HTMLElement>('.project-card').forEach((card) => {
             throw new Error(`${name} playable is missing its source file.`)
         }
 
+        activePlayables.add(frame)
+        backgroundMusic?.pause()
         playerWindow.classList.add('is-playing')
         frame.src = file
     })

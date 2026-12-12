@@ -7,7 +7,7 @@
             name="description"
             content="Portfolio of Dmitriy Trofimuk, game developer specializing in HTML5 games and playable ads."
         />
-        <meta name="theme-color" content="#080b08" />
+        <meta name="theme-color" content="#6f91c7" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
@@ -17,18 +17,17 @@
         <title>DEZ - CV</title>
     </head>
     <body>
+        <canvas id="cloud-background" class="cloud-background" aria-hidden="true"></canvas>
         <audio
             id="background-music"
-            src="/sounds/StupidKid.mp3"
+            src="/sounds/MAGIC_HEART.mp3"
             volume="0.5"
-            autoplay
             loop
             preload="auto"
         ></audio>
         <main id="app" class="page">
             <header class="site-header">
                 <p class="site-mark">DMITRI TROFIMUK</p>
-                <p class="site-tagline">GAME DEVELOPER / PLAYABLE ADS</p>
                 <button
                     class="site-music-control"
                     type="button"
@@ -47,20 +46,22 @@
             <section class="about" aria-labelledby="about-title">
                 <!-- <h1 id="about-title">DMITRI TROFIMUK</h1> -->
                 <p class="about-copy">
-                    Hello, I'm a game developer building HTML5 games and playable ads!
-                    Four years of experience in mobile game
-                    development, <span>50+</span> projects. I’ve worked as a technical artist, programmer,
+                    <p class="about-copy-p">Hello, I'm a game developer building HTML5 games and playable ads!</p>
+                    <p class="about-copy-p">Four years of experience in mobile game
+                    development, <span>50+</span> projects.</p>
+                    <p class="about-copy-p">I’ve worked as a technical artist, programmer,
                     and sound designer, using Unity and Cocos Creator to build high-performance,
                     bite-sized adventures that are a joy to play!
+                    </p>
                 </p>
             </section>
 
             <section class="work" aria-labelledby="work-title">
-                <h2 id="work-title">SELECTED WORK <span>04</span></h2>
+                <h2 id="work-title">WORKS</h2>
                 <div class="project-grid">
                     <article class="project-card">
                         <div class="project-toolbar">
-                            <h3>Maze Looting</h3>
+                            <h3>MAZE</h3>
                             <div class="player-controls">
                                 <button class="player-control mute-control" type="button" aria-label="Mute Maze Looting sound" aria-pressed="false" title="Mute sound">
                                     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -85,7 +86,6 @@
                             <div class="crt-overlay" aria-hidden="true"></div>
                             <button class="press-to-play" type="button" aria-label="Press to play Maze Looting"><span>PRESS TO PLAY</span></button>
                         </div>
-                        <p class="project-caption">01 / LAST DAY ON EARTH / APPLOVIN</p>
                     </article>
 
                     <article class="project-card">
@@ -115,7 +115,6 @@
                             <div class="crt-overlay" aria-hidden="true"></div>
                             <button class="press-to-play" type="button" aria-label="Press to play Train"><span>PRESS TO PLAY</span></button>
                         </div>
-                        <p class="project-caption">02 / LAST DAY ON EARTH / APPLOVIN</p>
                     </article>
 
                     <article class="project-card">
@@ -145,7 +144,6 @@
                             <div class="crt-overlay" aria-hidden="true"></div>
                             <button class="press-to-play" type="button" aria-label="Press to play Rain"><span>PRESS TO PLAY</span></button>
                         </div>
-                        <p class="project-caption">03 / LAST DAY ON EARTH / APPLOVIN</p>
                     </article>
 
                     <article class="project-card">
@@ -175,7 +173,6 @@
                             <div class="crt-overlay" aria-hidden="true"></div>
                             <button class="press-to-play" type="button" aria-label="Press to play Winter"><span>PRESS TO PLAY</span></button>
                         </div>
-                        <p class="project-caption">04 / LAST DAY ON EARTH / APPLOVIN</p>
                     </article>
                 </div>
             </section>
@@ -183,11 +180,11 @@
             <footer class="contacts" aria-labelledby="contacts-title">
                 <h2 id="contacts-title">CONTACT</h2>
                 <div class="contact-list">
-                    <a href="mailto:dmitrivanich@gmail.com">MAIL: dmitrivanich@gmail.com</a>
-                    <a href="https://t.me/dmitrivanich" target="_blank" rel="noopener noreferrer">TELEGRAM: t.me/dmitrivanich</a>
-                    <a href="tel:80293470425">PHONE: 80293470425</a>
-                    <a href="https://github.com/dmitrivanich" target="_blank" rel="noopener noreferrer">GITHUB: github.com/dmitrivanich</a>
-                    <a href="https://www.linkedin.com/in/dmitrivanich/" target="_blank" rel="noopener noreferrer">LINKEDIN: linkedin.com/in/dmitrivanich</a>
+                    <a href="mailto:dmitrivanich@gmail.com"><span>MAIL:</span> dmitrivanich@gmail.com</a>
+                    <a href="https://t.me/dmitrivanich" target="_blank" rel="noopener noreferrer"><span>TG:</span> t.me/dmitrivanich</a>
+                    <a href="tel:80293470425"><span>PHONE:</span> 80293470425</a>
+                    <a href="https://github.com/dmitrivanich" target="_blank" rel="noopener noreferrer"><span>GITHUB:</span> github.com/dmitrivanich</a>
+                    <a href="https://www.linkedin.com/in/dmitrivanich/" target="_blank" rel="noopener noreferrer"><span>LINK:</span> linkedin.com/in/dmitrivanich</a>
                 </div>
             </footer>
         </main>
