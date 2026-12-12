@@ -94,19 +94,19 @@ button {
 
 .site-music-control {
     display: grid;
-    width: 52px;
-    height: 52px;
+    width: 76px;
+    height: 45px;
     flex: 0 0 auto;
     place-items: center;
     padding: 0;
-    border: 8px solid var(--line);
+    border: 6px solid var(--line);
     background: transparent;
     color: var(--accent);
 }
 
 .site-music-control svg {
-    width: 24px;
-    height: 24px;
+    width: 30px;
+    height: 30px;
 }
 
 .site-music-control:hover,
@@ -134,7 +134,7 @@ button {
     min-height: calc(100svh - 128px);
     flex-direction: column;
     justify-content: center;
-    padding: 48px 0;
+    padding: 0px 0;
     border-bottom: 8px solid var(--line);
 }
 
@@ -155,19 +155,17 @@ button {
 
 .about-copy-p {
     max-width: 760px;
-    margin: 8px 0 0;
+    margin: 0 0 20px 0;
     color: var(--ink);
     font-size: 35px;
     line-height: 1;
+    font-weight: 600;
+    
 }
 
 .about-copy-p span {
     color: var(--accent);
     font-size: inherit;
-}
-
-.work {
-    padding-top: 37px;
 }
 
 .work h2 {
@@ -218,12 +216,12 @@ button {
 
 .player-control {
     display: grid;
-    width: 46px;
-    height: 40px;
+    width: 62px;
+    height: 42px;
     place-items: center;
     padding: 0;
-    border: 2px solid var(--crt-edge);
-    background: rgb(8 28 36 / 40%);
+    border: 3px solid var(--crt-edge);
+    background: rgba(255, 255, 255, 0);
     color: var(--crt-phosphor);
     font-family: var(--terminal);
     font-size: 14px;
@@ -277,7 +275,7 @@ button {
     width: 100%;
     aspect-ratio: 1;
     overflow: hidden;
-    border: 2px solid var(--crt-edge);
+    border: 3px solid var(--crt-edge);
     background: transparent;
 }
 
@@ -386,12 +384,13 @@ button {
     color: var(--crt-phosphor);
     font-family: var(--pixel);
     font-size: 12.6px;
+    font-weight: 600;
     cursor: pointer;
 }
 
 .press-to-play span {
     padding: 12px;
-    border: 2px solid currentColor;
+    border: 3px solid currentColor;
     background: rgb(5 22 29 / 82%);
     animation: press-prompt-blink 1.4s steps(2, start) infinite;
 }
@@ -542,6 +541,14 @@ body.music-playing .press-to-play span {
     background: var(--screen);
 }
 
+@media (max-width: 780px) {
+    .player-control {
+        width: 42px;
+        height: 32px;
+    }
+
+}
+
 @media (max-width: 600px) {
     .page {
         width: min(100% - 32px, 420px);
@@ -557,12 +564,11 @@ body.music-playing .press-to-play span {
     }
 
     .site-mark {
-        font-size: 30px;
+        font-size: 40px;
     }
 
     .about {
-        min-height: calc(100svh - 100px);
-        padding: 20px 0;
+        /* min-height: calc(100svh - 100px); */
     }
 
     .about h1 {
