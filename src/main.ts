@@ -782,8 +782,34 @@ const updateScrollIndicator = () => {
     const topSpacing = 60
     const bottomSpacing = 67
     const bottomTrackSpacing = 10
-    const minimumIndicatorSize = 24 * 1.3 * 1.5
-    const maximumIndicatorSize = minimumIndicatorSize * 4 * 0.7
+    const defaultMinimumIndicatorSize = 24 * 1.3 * 1.5
+    const defaultMaximumIndicatorSize = defaultMinimumIndicatorSize * 4 * 0.7
+    const pageLeft = document.querySelector<HTMLElement>('#app')?.getBoundingClientRect().left ?? 24
+    const helloParagraph = document.querySelector<HTMLElement>('.about-copy-p')
+    const helloTextNode = helloParagraph?.firstChild
+    let helloCenterY = topSpacing + defaultMinimumIndicatorSize / 4
+    let helloGlyphHeight = 0
+    if (helloParagraph && helloTextNode instanceof Text) {
+        const helloRange = document.createRange()
+        helloRange.setStart(helloTextNode, 0)
+        helloRange.setEnd(helloTextNode, Math.min(1, helloTextNode.length))
+        const helloRect = helloRange.getBoundingClientRect()
+        if (helloRect.height > 0) {
+            helloCenterY = helloRect.top + window.scrollY + helloRect.height / 2
+        }
+        const helloStyle = getComputedStyle(helloParagraph)
+        cloudContext.font = `${helloStyle.fontStyle} ${helloStyle.fontWeight} ${helloStyle.fontSize} ${helloStyle.fontFamily}`
+        const helloMetrics = cloudContext.measureText('H')
+        helloGlyphHeight = helloMetrics.actualBoundingBoxAscent + helloMetrics.actualBoundingBoxDescent
+    }
+
+    const wideTrackFits = window.innerWidth > 600
+        && helloGlyphHeight > 0
+        && pageLeft >= helloGlyphHeight * 2 + 24
+    const minimumIndicatorSize = wideTrackFits
+        ? helloGlyphHeight * 2
+        : defaultMinimumIndicatorSize
+    const maximumIndicatorSize = Math.max(defaultMaximumIndicatorSize, minimumIndicatorSize)
     const indicatorSize = Math.min(
         minimumIndicatorSize + (maximumIndicatorSize - minimumIndicatorSize) * progress,
         Math.max(
@@ -794,9 +820,10 @@ const updateScrollIndicator = () => {
             )
         )
     )
+    const useBottomTrack = window.innerWidth <= 600
+        || !wideTrackFits
+        || pageLeft < indicatorSize + 24
     const indicatorHeight = indicatorSize / 2
-    const pageLeft = document.querySelector<HTMLElement>('#app')?.getBoundingClientRect().left ?? 24
-    const useBottomTrack = window.innerWidth <= 600 || pageLeft < indicatorSize + 24
 
     scrollEndIndicator.style.setProperty('--indicator-width', `${indicatorSize}px`)
     scrollEndIndicator.style.setProperty('--indicator-height', `${indicatorHeight}px`)
@@ -806,12 +833,19 @@ const updateScrollIndicator = () => {
         scrollEndIndicator.style.left = `${left}px`
         scrollEndIndicator.style.top = `${window.innerHeight - bottomTrackSpacing - indicatorHeight / 2}px`
     } else {
+        const verticalStartTop = Math.max(
+            0,
+            Math.min(
+                helloCenterY - indicatorHeight / 2,
+                window.innerHeight - indicatorHeight - bottomSpacing
+            )
+        )
         const verticalTravel = Math.max(
             0,
-            window.innerHeight - indicatorHeight - topSpacing - bottomSpacing
+            window.innerHeight - indicatorHeight - verticalStartTop - bottomSpacing
         )
         scrollEndIndicator.style.left = `${pageLeft / 2}px`
-        scrollEndIndicator.style.top = `${topSpacing + indicatorHeight / 2 + progress * verticalTravel}px`
+        scrollEndIndicator.style.top = `${verticalStartTop + indicatorHeight / 2 + progress * verticalTravel}px`
     }
     scrollEndIndicator.classList.toggle('is-at-end', atEnd)
     scrollEndIndicator.setAttribute(

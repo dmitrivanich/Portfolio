@@ -343,7 +343,7 @@ button {
     height: 42px;
     place-items: center;
     padding: 0;
-    border: var(--control-border) solid var(--crt-edge);
+    border: 3px solid var(--crt-edge);
     background: rgba(255, 255, 255, 0);
     color: var(--crt-phosphor);
     font-family: var(--terminal);
