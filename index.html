@@ -8,6 +8,20 @@
             content="Portfolio of Dmitriy Trofimuk, game developer specializing in HTML5 games and playable ads."
         />
         <meta name="theme-color" content="#6f91c7" />
+        <link
+            rel="preload"
+            href="/fonts/silkscreen-regular-latin.woff2"
+            as="font"
+            type="font/woff2"
+            crossorigin
+        />
+        <link
+            rel="preload"
+            href="/fonts/silkscreen-bold-latin.woff2"
+            as="font"
+            type="font/woff2"
+            crossorigin
+        />
         <title>DEZ - CV</title>
     </head>
     <body>
@@ -16,7 +30,7 @@
         <button
             id="scroll-end-indicator"
             class="scroll-end-indicator is-paused"
-            type="button"`
+            type="button"
             aria-label="Play background music"
             aria-pressed="false"
             aria-description="Page scroll progress 0%"
@@ -53,8 +67,8 @@
             </header>
 
             <section class="about" aria-labelledby="about-title">
-                <!-- <h1 id="about-title">DMITRI TROFIMUK</h1> -->
-                <p class="about-copy">
+                <h1 id="about-title" class="visually-hidden">About me</h1>
+                <div class="about-copy">
                     <p class="about-copy-p">Hello, I'm a game developer building HTML5 games and playable ads!</p>
                     <p class="about-copy-p">Four years of experience in mobile game
                     development, <span>50+</span> projects.</p>
@@ -62,7 +76,7 @@
                     and sound designer, using Unity and Cocos Creator to build high-performance,
                     bite-sized adventures that are a joy to play!
                     </p>
-                </p>
+                </div>
             </section>
 
             <section class="work" aria-labelledby="work-title">
