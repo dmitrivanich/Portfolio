@@ -27,6 +27,7 @@ type FieldCell = {
     site: Point
     hatchAngle: number
     hatchSpacing: number
+    hatchOffset: number
     hatchExtent: number
     fillOpacity: number
 }
@@ -283,6 +284,12 @@ const drawField = () => {
     }
 
     const angles = [0, Math.PI / 4, Math.PI / 2, Math.PI * 3 / 4]
+    const cellVisuals = new Map<string, {
+        hatchAngle: number
+        hatchSpacing: number
+        hatchOffset: number
+        fillOpacity: number
+    }>()
 
     siteRows.forEach((row, rowIndex) => {
         if (row.y < -fieldCellSize || row.y > fieldWorldHeight + fieldCellSize) {
@@ -291,7 +298,7 @@ const drawField = () => {
 
         const columns = row.sites.length - 4
         row.sites
-            .filter((site) => site.column >= 0 && site.column < columns)
+            .filter((site) => site.column >= -1 && site.column <= columns)
             .forEach((site) => {
                 let polygon: Point[] = [
                     { x: 0, y: 0 },
@@ -338,9 +345,19 @@ const drawField = () => {
 
                 const cellTop = Math.min(...polygon.map((point) => point.y))
                 const cellBottom = Math.max(...polygon.map((point) => point.y))
-                const angle = angles[Math.floor(Math.random() * angles.length)]
-                    + (Math.random() - 0.5) * 0.2
-                const hatchSpacing = 7 + Math.random() * 12
+                const baseColumn = ((site.column % columns) + columns) % columns
+                const visualKey = `${rowIndex}:${baseColumn}`
+                let visual = cellVisuals.get(visualKey)
+                if (!visual) {
+                    visual = {
+                        hatchAngle: angles[Math.floor(Math.random() * angles.length)]
+                            + (Math.random() - 0.5) * 0.2,
+                        hatchSpacing: 7 + Math.random() * 12,
+                        hatchOffset: Math.random(),
+                        fillOpacity: 0.12 + Math.random() * 0.04,
+                    }
+                    cellVisuals.set(visualKey, visual)
+                }
                 const hatchExtent = Math.max(
                     ...polygon.map((point) => Math.hypot(point.x - site.x, point.y - site.y))
                 ) + 2
@@ -349,10 +366,11 @@ const drawField = () => {
                     top: cellTop,
                     bottom: cellBottom,
                     site,
-                    hatchAngle: angle,
-                    hatchSpacing,
+                    hatchAngle: visual.hatchAngle,
+                    hatchSpacing: visual.hatchSpacing,
+                    hatchOffset: visual.hatchOffset,
                     hatchExtent,
-                    fillOpacity: 0.12 + Math.random() * 0.04,
+                    fillOpacity: visual.fillOpacity,
                 }
                 const firstBand = Math.max(0, Math.floor(cellTop / fieldDrawBandHeight))
                 const lastBand = Math.min(
@@ -412,11 +430,10 @@ const getFieldTileCanvas = (tileIndex: number) => {
         tileContext.strokeStyle = 'rgba(255, 255, 255, 0.22)'
         tileContext.lineWidth = 1
         tileContext.beginPath()
-        for (
-            let offset = -cell.hatchExtent;
-            offset <= cell.hatchExtent;
-            offset += cell.hatchSpacing
-        ) {
+        const firstHatchOffset = Math.ceil(
+            (-cell.hatchExtent - cell.hatchOffset) / cell.hatchSpacing
+        ) * cell.hatchSpacing + cell.hatchOffset
+        for (let offset = firstHatchOffset; offset <= cell.hatchExtent; offset += cell.hatchSpacing) {
             tileContext.moveTo(offset, -cell.hatchExtent)
             tileContext.lineTo(offset, cell.hatchExtent)
         }
@@ -450,7 +467,11 @@ const resizeCloudCanvas = () => {
     cloudCanvas.width = Math.round(cloudWidth * pixelRatio)
     cloudCanvas.height = Math.round(cloudHeight * pixelRatio)
     cloudContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0)
-    fieldTileWidth = Math.max(fieldCellSize, Math.ceil(cloudWidth / fieldCellSize) * fieldCellSize)
+    const baseFieldTileWidth = Math.max(
+        fieldCellSize,
+        Math.ceil(cloudWidth / fieldCellSize) * fieldCellSize
+    )
+    fieldTileWidth = Math.ceil(baseFieldTileWidth * pixelRatio) / pixelRatio
     fieldOffset %= fieldTileWidth
 
     clouds.length = 0
