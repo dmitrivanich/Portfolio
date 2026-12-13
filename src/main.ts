@@ -795,7 +795,7 @@ const updateScrollIndicator = () => {
         helloRange.setEnd(helloTextNode, Math.min(1, helloTextNode.length))
         const helloRect = helloRange.getBoundingClientRect()
         if (helloRect.height > 0) {
-            helloCenterY = helloRect.top + window.scrollY + helloRect.height / 2
+            helloCenterY = helloRect.top + window.scrollY + helloRect.height / 2 + 2
         }
         const helloStyle = getComputedStyle(helloParagraph)
         cloudContext.font = `${helloStyle.fontStyle} ${helloStyle.fontWeight} ${helloStyle.fontSize} ${helloStyle.fontFamily}`

@@ -1,3 +1,19 @@
+@font-face {
+    font-family: 'Silkscreen';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url('/fonts/silkscreen-regular-latin.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Silkscreen';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url('/fonts/silkscreen-bold-latin.woff2') format('woff2');
+}
+
 :root {
     font-family: 'Silkscreen', monospace;
     color: var(--ink);
@@ -45,6 +61,57 @@ body {
     width: 100%;
     height: 100%;
     pointer-events: none;
+}
+
+.background-crt {
+    position: fixed;
+    z-index: 1;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.background-crt::before,
+.background-crt::after {
+    position: absolute;
+    inset: 0;
+    content: '';
+    pointer-events: none;
+}
+
+.background-crt::before {
+    background-image:
+        repeating-linear-gradient(
+            to bottom,
+            transparent 0 2px,
+            rgb(0 0 0 / 10%) 2px 3px
+        ),
+        radial-gradient(ellipse at center, transparent 65%, rgb(0 0 0 / 16%) 100%),
+        url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+    background-size: auto, 100% 100%, 180px 180px;
+    mix-blend-mode: soft-light;
+    opacity: 0.5;
+}
+
+.background-crt::after {
+    inset: -64px 0 auto;
+    height: 64px;
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        rgb(255 255 255 / 8%) 48%,
+        rgb(255 64 64 / 5%) 50%,
+        rgb(64 224 255 / 5%) 52%,
+        transparent
+    );
+    box-shadow: 0 0 18px rgb(255 255 255 / 10%);
+    animation: background-vhs-tracking 10s linear infinite;
+}
+
+@keyframes background-vhs-tracking {
+    to {
+        transform: translateY(calc(100vh + 64px));
+    }
 }
 
 .scroll-end-indicator {
@@ -133,7 +200,7 @@ button {
 
 #app {
     position: relative;
-    z-index: 1;
+    z-index: 2;
     min-height: 100vh;
 }
 
@@ -777,6 +844,10 @@ body.music-playing .press-to-play span {
     }
 
     .scroll-end-indicator {
+        animation: none;
+    }
+
+    .background-crt::after {
         animation: none;
     }
 
