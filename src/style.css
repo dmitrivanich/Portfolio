@@ -55,6 +55,7 @@ body {
     width: var(--indicator-width, 24px);
     height: var(--indicator-height, 12px);
     border-radius: 0;
+    border: var(--control-border) solid var(--line);
     background: #ff334f;
     color: #fff4df;
     display: grid;
@@ -95,7 +96,9 @@ body {
 }
 
 body.music-playing .scroll-end-indicator {
-    animation: scroll-end-pulse var(--beat-duration) ease-in-out infinite;
+    animation:
+        scroll-end-pulse var(--beat-duration) ease-in-out infinite,
+        border-beat var(--beat-duration) ease-out infinite;
 }
 
 body.music-playing .scroll-end-indicator.is-at-end {
@@ -559,6 +562,7 @@ button {
 .site-header,
 .about,
 .site-music-control,
+.scroll-end-indicator,
 .player-control,
 .player-window,
 .contacts {
@@ -585,6 +589,7 @@ button {
 body.music-playing .site-header,
 body.music-playing .about,
 body.music-playing .site-music-control,
+body.music-playing .scroll-end-indicator,
 body.music-playing .player-control,
 body.music-playing .player-window,
 body.music-playing .press-to-play span,

@@ -59,10 +59,13 @@ const cloudMotionPreference = window.matchMedia('(prefers-reduced-motion: reduce
 const clouds: Cloud[] = []
 const fieldCellsByBand: FieldCell[][] = []
 const fieldTileCanvases = new Map<number, HTMLCanvasElement>()
+const cloudSpriteBaseSize = 256
 const fieldCellSize = 112
 const minimumFieldCellSize = fieldCellSize / 10
 const fieldDrawBandHeight = 512
 const fieldScrollSpeed = 180
+let cloudSpriteCanvas: HTMLCanvasElement | null = null
+let cloudSpritePixelRatio = 0
 const skyThemes: SkyTheme[] = [
     {
         background: '#819464',
@@ -505,39 +508,69 @@ const resizeCloudCanvas = () => {
 const drawCloud = ({ x, y, size, offsetX, opacity }: Cloud, scrollTop: number) => {
     x += offsetX
     y -= scrollTop
-    const height = size * 0.38
+    if (!cloudSpriteCanvas || cloudSpritePixelRatio !== fieldPixelRatio) {
+        const spriteCanvas = document.createElement('canvas')
+        const spriteWidth = cloudSpriteBaseSize * 1.2
+        const spriteHeight = cloudSpriteBaseSize * 0.56
+        spriteCanvas.width = Math.ceil(spriteWidth * fieldPixelRatio)
+        spriteCanvas.height = Math.ceil(spriteHeight * fieldPixelRatio)
+        const spriteContext = spriteCanvas.getContext('2d')
+        if (!spriteContext) {
+            throw new Error('The cloud sprite could not be initialized.')
+        }
+
+        spriteContext.setTransform(fieldPixelRatio, 0, 0, fieldPixelRatio, 0, 0)
+        spriteContext.fillStyle = '#f4f9ff'
+        spriteContext.beginPath()
+        spriteContext.ellipse(
+            cloudSpriteBaseSize * 0.56,
+            cloudSpriteBaseSize * 0.38,
+            cloudSpriteBaseSize * 0.54,
+            cloudSpriteBaseSize * 0.38 * 0.44,
+            0,
+            0,
+            Math.PI * 2
+        )
+        spriteContext.ellipse(
+            cloudSpriteBaseSize * 0.31,
+            cloudSpriteBaseSize * 0.38 - cloudSpriteBaseSize * 0.38 * 0.12,
+            cloudSpriteBaseSize * 0.3,
+            cloudSpriteBaseSize * 0.38 * 0.56,
+            0,
+            0,
+            Math.PI * 2
+        )
+        spriteContext.ellipse(
+            cloudSpriteBaseSize * 0.62,
+            cloudSpriteBaseSize * 0.38 - cloudSpriteBaseSize * 0.38 * 0.28,
+            cloudSpriteBaseSize * 0.32,
+            cloudSpriteBaseSize * 0.38 * 0.7,
+            0,
+            0,
+            Math.PI * 2
+        )
+        spriteContext.ellipse(
+            cloudSpriteBaseSize * 0.88,
+            cloudSpriteBaseSize * 0.38 - cloudSpriteBaseSize * 0.38 * 0.08,
+            cloudSpriteBaseSize * 0.3,
+            cloudSpriteBaseSize * 0.38 * 0.5,
+            0,
+            0,
+            Math.PI * 2
+        )
+        spriteContext.fill()
+        cloudSpriteCanvas = spriteCanvas
+        cloudSpritePixelRatio = fieldPixelRatio
+    }
+
     cloudContext.globalAlpha = opacity
-    cloudContext.fillStyle = '#f4f9ff'
-    cloudContext.beginPath()
-    cloudContext.ellipse(x, y, size * 0.54, height * 0.44, 0, 0, Math.PI * 2)
-    cloudContext.ellipse(
-        x - size * 0.25,
-        y - height * 0.12,
-        size * 0.3,
-        height * 0.56,
-        0,
-        0,
-        Math.PI * 2
+    cloudContext.drawImage(
+        cloudSpriteCanvas,
+        x - size * 0.6,
+        y - size * 0.38,
+        size * 1.2,
+        size * 0.56
     )
-    cloudContext.ellipse(
-        x + size * 0.06,
-        y - height * 0.28,
-        size * 0.32,
-        height * 0.7,
-        0,
-        0,
-        Math.PI * 2
-    )
-    cloudContext.ellipse(
-        x + size * 0.32,
-        y - height * 0.08,
-        size * 0.3,
-        height * 0.5,
-        0,
-        0,
-        Math.PI * 2
-    )
-    cloudContext.fill()
 }
 
 const drawFieldOutlines = (scrollTop: number) => {
@@ -842,6 +875,7 @@ const startCloudMotion = () => {
 }
 
 let canvasResizeTimeout = 0
+let scrollUpdateFrame = 0
 const scheduleCanvasResize = () => {
     window.clearTimeout(canvasResizeTimeout)
     canvasResizeTimeout = window.setTimeout(() => {
@@ -857,8 +891,17 @@ window.addEventListener('resize', () => {
     updateScrollIndicator()
 }, { passive: true })
 window.addEventListener('scroll', () => {
-    updateScrollIndicator()
-    drawClouds()
+    if (scrollUpdateFrame !== 0) {
+        return
+    }
+
+    scrollUpdateFrame = requestAnimationFrame(() => {
+        scrollUpdateFrame = 0
+        updateScrollIndicator()
+        if (cloudFrame === 0) {
+            drawClouds()
+        }
+    })
 }, { passive: true })
 cloudMotionPreference.addEventListener('change', () => {
     if (cloudMotionPreference.matches) {
