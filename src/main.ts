@@ -60,6 +60,7 @@ const clouds: Cloud[] = []
 const fieldCellsByBand: FieldCell[][] = []
 const fieldTileCanvases = new Map<number, HTMLCanvasElement>()
 const cloudSpriteBaseSize = 256
+const cloudMaximumSize = 252
 const fieldCellSize = 112
 const minimumFieldCellSize = fieldCellSize / 10
 const fieldDrawBandHeight = 512
@@ -694,10 +695,29 @@ const drawClouds = () => {
         )
     }
     drawFieldOutlines(scrollTop)
-    const visibleClouds = clouds.filter(
-        (cloud) => cloud.y + cloud.size >= scrollTop
-            && cloud.y - cloud.size <= scrollTop + cloudHeight
-    )
+    const earliestVisibleCloudY = scrollTop - cloudMaximumSize
+    let firstCloudIndex = 0
+    let lastCloudIndex = clouds.length
+    while (firstCloudIndex < lastCloudIndex) {
+        const middleCloudIndex = Math.floor((firstCloudIndex + lastCloudIndex) / 2)
+        if (clouds[middleCloudIndex].y < earliestVisibleCloudY) {
+            firstCloudIndex = middleCloudIndex + 1
+        } else {
+            lastCloudIndex = middleCloudIndex
+        }
+    }
+
+    const latestVisibleCloudY = scrollTop + cloudHeight + cloudMaximumSize
+    const visibleClouds: Cloud[] = []
+    for (let index = firstCloudIndex; index < clouds.length; index += 1) {
+        const cloud = clouds[index]
+        if (cloud.y > latestVisibleCloudY) {
+            break
+        }
+        if (cloud.y + cloud.size >= scrollTop && cloud.y - cloud.size <= scrollTop + cloudHeight) {
+            visibleClouds.push(cloud)
+        }
+    }
     const opacities = visibleClouds.map((cloud) => cloud.opacity)
     const proximityCellSize = 200
     const cloudBuckets = new Map<string, number[]>()
